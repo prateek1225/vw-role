@@ -1,0 +1,18 @@
+---
+# tasks file for handlerdemo
+- name: install server
+  apt:
+    name: nginx
+    state: latest
+    update_cache: true
+  
+
+
+- name: copy src file
+  template: src=files/index.html dest=/usr/share/nginx/html/index.html
+  notify: 
+    - Restart nginx
+    - show msg
+
+- name: copy src file
+  template: src=files/update.html dest=/usr/share/nginx/html/index.html

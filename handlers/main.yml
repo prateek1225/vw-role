@@ -1,0 +1,10 @@
+---
+# handlers file for handlerdemo
+- name: Restart nginx
+  service:
+    name: nginx
+    state: restarted
+
+- name: show msg
+  debug:
+    msg: 'task completed'
